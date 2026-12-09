@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:training_todo_list/widgets/button_textfield.dart';
-import 'package:training_todo_list/widgets/clear_all_button_widget.dart';
-import 'package:training_todo_list/widgets/textfield_widget.dart';
+import 'package:training_todo_list/widgets/todo_list_item_widget.dart';
 
 class TodoListPage extends StatefulWidget {
   const TodoListPage({super.key});
@@ -11,31 +9,83 @@ class TodoListPage extends StatefulWidget {
 }
 
 class _TodoListPageState extends State<TodoListPage> {
-
   final TextEditingController toDoController = TextEditingController();
-  // List<Strings> toDo = [];
+  List<String> toDos = [];
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Row(
                 children: [
-                  Expanded(child: TextfieldWidget()),
+                  Expanded(
+                    child: TextField(
+                      controller: toDoController,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: 'Adicionar uma tarefa',
+                        hintText: 'Ex.: Estudar Flutter',
+                      ),
+                    ),
+                  ),
                   SizedBox(width: 16),
-                  ButtonTextfield(),
+                  ElevatedButton(
+                    onPressed: () {
+                      String text = toDoController.text;
+                      setState(() {
+                        toDos.add(text);
+                        toDoController.clear();
+                      });
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF00EEFF),
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      padding: EdgeInsets.symmetric(vertical: 23.5),
+                    ),
+                    child: Icon(Icons.add, color: Colors.white, size: 20),
+                  ),
                 ],
+              ),
+              SizedBox(height: 16),
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final toDo in toDos) TodoListItemWidget(title: toDo),
+                  ],
+                ),
               ),
               SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(child: Text('Você possui 0 tarefas pendentes')),
-                  ClearAllButtonWidget(),
+                  Expanded(
+                    child: Text(
+                      'Você possui ${toDos.length} tarefas pendentes',
+                    ),
+                  ),
+                  SizedBox(width: 12),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF00EEFF),
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
+                    child: Text(
+                      'Limpar tudo',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
                 ],
               ),
             ],
